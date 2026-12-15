@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Bliss Dessert Shop</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Trebuchet MS', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff7f8;
+    color: #593849;
+}
+
+header {
+    background: #ffd6e2;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px #e9c4d0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #b83268;
+}
+
+nav a {
+    text-decoration: none;
+    margin: 10px;
+    color: #70334d;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e64d89;
+}
+
+.hero {
+    min-height: 480px;
+    background: linear-gradient(120deg,#ffe0eb,#fff0d9);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 50px 8%;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    max-width: 480px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: #bd376b;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 360px;
+    max-width: 90%;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px #d8a7b8;
+}
+
+.btn {
+    background: #d94d83;
+    color: white;
+    padding: 12px 23px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 15px;
+}
+
+.btn:hover {
+    background: #a82d60;
+    transform: scale(1.05);
+}
+
+section {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+h2 {
+    color: #bd376b;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.search {
+    width: 80%;
+    max-width: 450px;
+    padding: 13px;
+    border: 2px solid #f4b6cc;
+    border-radius: 25px;
+    margin-bottom: 25px;
+    outline: none;
+}
+
+.filters {
+    margin-bottom: 30px;
+}
+
+.filters button {
+    background: #ffe0eb;
+    color: #9d315c;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #d94d83;
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 14px;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px #efcbd7;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 10px 25px #dba9bd;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.card h3 {
+    margin: 13px 0 7px;
+    color: #a83266;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+.price {
+    color: #e34d84;
+    font-weight: bold;
+    font-size: 20px;
+    margin: 12px;
+}
+
+.about {
+    background: #ffe6ee;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.special {
+    background: #fff0e3;
+}
+
+.reviews {
+    background: #fff8fa;
+}
+
+.review-box {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #edd2dc;
+}
+
+.contact {
+    background: #ffe6ee;
+    line-height: 2;
+}
+
+footer {
+    background: #a83266;
+    color: white;
+    text-align: center;
+    padding: 23px;
+}
+
+.cart {
+    background: #fff0f5;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 25px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#cartItems {
+    list-style: none;
+    line-height: 2;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        gap: 12px;
+    }
+    nav {
+        text-align: center;
+    }
+    nav a {
+        margin: 6px;
+        font-size: 13px;
+    }
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎀 Sweet Bliss</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#special">Special</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#cart">🛒 Cart (<span id="count">0</span>)</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Life is Sweet! 🍓</h1>
+        <p>
+            Welcome to Sweet Bliss! Enjoy our delicious
+            cakes, creamy ice creams, yummy chocolates
+            and beautiful desserts.
+        </p>
+        <a href="#menu" class="btn">Explore Menu ♡</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"
+    alt="Delicious chocolate cake">
+</div>
+
+<section id="menu">
+    <h2>Our Dessert Collection 🍰</h2>
+
+    <input class="search" id="search"
+    placeholder="🔍 Search your favourite dessert..."
+    oninput="searchItems()">
+
+    <div class="filters">
+        <button class="active" onclick="filterItems('all',this)">All</button>
+        <button onclick="filterItems('cake',this)">Cakes</button>
+        <button onclick="filterItems('cupcake',this)">Cupcakes</button>
+        <button onclick="filterItems('icecream',this)">Ice Cream</button>
+        <button onclick="filterItems('donut',this)">Donuts</button>
+        <button onclick="filterItems('chocolate',this)">Chocolate</button>
+        <button onclick="filterItems('special',this)">Specials</button>
+    </div>
+
+    <div class="products" id="products">
+
+    </div>
+
+    <div class="cart" id="cart">
+        <h2>🛒 Your Shopping Cart</h2>
+        <ul id="cartItems"></ul>
+        <h3>Total: ₹<span id="total">0</span></h3>
+        <br>
+        <button class="btn" onclick="checkout()">Place Order</button>
+        <button class="btn" onclick="clearCart()">Clear Cart</button>
+    </div>
+</section>
+
+<section class="special" id="special">
+    <h2>✨ Today's Special ✨</h2>
+    <h3>🍓 Strawberry Dream Cake</h3>
+    <p>Sweet, soft and creamy strawberry cake!</p>
+    <br>
+    <h2>💗 Sweet Offer 💗</h2>
+    <p>Enjoy a special treat with every visit!</p>
+</section>
+
+<section class="about" id="about">
+    <h2>About Sweet Bliss ❤️</h2>
+    <p>
+        Sweet Bliss is a lovely dessert shop made for
+        dessert lovers. We serve delicious cakes,
+        cupcakes, ice creams, donuts, chocolates and
+        many more sweet treats. Our goal is to make
+        every moment beautiful and sweet!
+    </p>
+</section>
+
+<section class="reviews">
+    <h2>Customer Reviews 💬</h2>
+    <div class="products">
+        <div class="review-box">
+            ⭐⭐⭐⭐⭐
+            <p>"Amazing chocolate cake!"</p>
+            <b>- Priya</b>
+        </div>
+        <div class="review-box">
+            ⭐⭐⭐⭐⭐
+            <p>"Beautiful desserts and lovely taste!"</p>
+            <b>- Anu</b>
+        </div>
+        <div class="review-box">
+            ⭐⭐⭐⭐⭐
+            <p>"Best ice cream experience!"</p>
+            <b>- Divya</b>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us 📞</h2>
+    <p>📧 Email: sweetbliss@gmail.com</p>
+    <p>📱 Phone: +91 9876543210</p>
+    <p>📍 Location: Tamil Nadu, India</p>
+    <p>Instagram: @sweetbliss_desserts</p>
+</section>
+
+<footer>
+    <p>© 2026 Sweet Bliss Dessert Shop</p>
+    <p>Made with 💗 and sweetness!</p>
+</footer>
+
+<script>
+
+const desserts = [
+ {name:"Chocolate Cake",cat:"cake",price:250,img:"photo-1578985545062-69928b1d9587"},
+ {name:"Red Velvet Cake",cat:"cake",price:300,img:"photo-1586788680434-30d324b2d46f"},
+ {name:"Black Forest Cake",cat:"cake",price:280,img:"photo-1571115177098-24ec42ed204d"},
+ {name:"Cheesecake",cat:"cake",price:220,img:"photo-1533134242443-d4fd215305ad"},
+ {name:"Vanilla Cupcake",cat:"cupcake",price:90,img:"photo-1486427944299-d1955d23e34d"},
+ {name:"Strawberry Cupcake",cat:"cupcake",price:110,img:"photo-1519869325930-281384150729"},
+ {name:"Oreo Cupcake",cat:"cupcake",price:120,img:"photo-1576618148400-f54bed99fcfd"},
+ {name:"Blueberry Cupcake",cat:"cupcake",price:130,img:"photo-1488477181946-6428a0291777"},
+ {name:"Chocolate Ice Cream",cat:"icecream",price:120,img:"photo-1563805042-7684c019e1cb"},
+ {name:"Strawberry Ice Cream",cat:"icecream",price:130,img:"photo-1497034825429-c343d7c6a68f"},
+ {name:"Vanilla Ice Cream",cat:"icecream",price:100,img:"photo-1501446529957-6226bd447c46"},
+ {name:"Mango Ice Cream",cat:"icecream",price:110,img:"photo-1488900128323-21503983a07e"},
+ {name:"Chocolate Donut",cat:"donut",price:80,img:"photo-1551024506-0bccd828d307"},
+ {name:"Strawberry Donut",cat:"donut",price:90,img:"photo-1556911220-e15b29be8c8f"},
+ {name:"Glazed Donut",cat:"donut",price:75,img:"photo-1551106652-a5bcf4b29ab6"},
+ {name:"Brownie",cat:"chocolate",price:100,img:"photo-1606313564200-e75d5e30476c"},
+ {name:"Chocolate Truffle",cat:"chocolate",price:150,img:"photo-1548907040-4d42bfc0d1f7"},
+ {name:"Choco Lava",cat:"chocolate",price:140,img:"photo-1606313564200-e75d5e30476c"},
+ {name:"Belgian Waffle",cat:"special",price:180,img:"photo-1562376552-0d160a2f238d"},
+ {name:"Pancakes",cat:"special",price:160,img:"photo-1528207776546-365bb710ee93"},
+ {name:"Chocolate Milkshake",cat:"special",price:140,img:"photo-1572490122747-3968b75cc699"},
+ {name:"Macarons",cat:"special",price:170,img:"photo-1569864358642-9d1684040f43"},
+ {name:"Strawberry Tart",cat:"special",price:190,img:"photo-1488477181946-6428a0291777"},
+ {name:"Chocolate Cookies",cat:"special",price:90,img:"photo-1499636136210-6f4ee915583e"}
+];
+
+let cart = [];
+let currentCategory = "all";
+
+function displayProducts(items) {
+    const area = document.getElementById("products");
+    area.innerHTML = "";
+
+    items.forEach(item => {
+        const index = desserts.indexOf(item);
+
+        area.innerHTML += `
+        <div class="card">
+            <img src="https://images.unsplash.com/${item.img}?w=500"
+            alt="${item.name}">
+            <h3>${item.name}</h3>
+            <p>Fresh & Delicious Dessert 💗</p>
+            <div class="price">₹${item.price}</div>
+            <button class="btn" onclick="addCart(${index})">
+                Add To Cart 🛒
+            </button>
+        </div>`;
+    });
+}
+
+function filterItems(category,btn) {
+    currentCategory = category;
+
+    document.querySelectorAll(".filters button")
+    .forEach(b => b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    const filtered = category === "all"
+        ? desserts
+        : desserts.filter(d => d.cat === category);
+
+    displayProducts(filtered);
+}
+
+function searchItems() {
+    const value = document.getElementById("search")
+    .value.toLowerCase();
+
+    let filtered = desserts.filter(d =>
+        d.name.toLowerCase().includes(value)
+    );
+
+    if(currentCategory !== "all") {
+        filtered = filtered.filter(d =>
+            d.cat === currentCategory
+        );
+    }
+
+    displayProducts(filtered);
+}
+
+function addCart(index) {
+    cart.push(desserts[index]);
+    updateCart();
+}
+
+function updateCart() {
+    document.getElementById("count").innerText = cart.length;
+
+    const list = document.getElementById("cartItems");
+    list.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach((item,index) => {
+        total += item.price;
+
+        list.innerHTML += `
+        <li>
+        ${item.name} - ₹${item.price}
+        <button onclick="removeItem(${index})">❌</button>
+        </li>`;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function removeItem(index) {
+    cart.splice(index,1);
+    updateCart();
+}
+
+function clearCart() {
+    cart = [];
+    updateCart();
+}
+
+function checkout() {
+    if(cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Thank you for shopping at Sweet Bliss! 💗");
+    clearCart();
+}
+
+displayProducts(desserts);
+
+</script>
+
+</body>
+</html>
